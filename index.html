@@ -1,0 +1,2216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Santa's Longest Merry Christmas Breath Challenge!</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --candy-red: #ef4444;
+      --holly-green: #16a34a;
+      --gold-star: #f59e0b;
+      --snow-white: #ffffff;
+      --ice-blue: #e0f2fe;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(180deg, #bae6fd 0%, #e0f2fe 45%, #fef9c3 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: #1e293b;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    .no-select {
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    /* Candy Cane Border Effect */
+    .candy-border {
+      background: repeating-linear-gradient(
+        45deg,
+        #ef4444,
+        #ef4444 14px,
+        #ffffff 14px,
+        #ffffff 28px,
+        #16a34a 28px,
+        #16a34a 42px,
+        #ffffff 42px,
+        #ffffff 56px
+      );
+      padding: 6px;
+      border-radius: 1.75rem;
+      box-shadow: 0 12px 28px -6px rgba(239, 68, 68, 0.28);
+    }
+
+    .candy-inner {
+      background: #ffffff;
+      border-radius: 1.4rem;
+    }
+
+    /* Tactile Smartboard / iPad 3D Buttons */
+    .btn-tactile {
+      transition: transform 0.06s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.06s ease;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .btn-tactile:active, .btn-tactile.pressed {
+      transform: translateY(4px) scale(0.97);
+    }
+
+    .btn-green {
+      background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%);
+      box-shadow: 0 6px 0 #15803d, 0 10px 20px rgba(22, 163, 74, 0.35);
+      color: white;
+    }
+    .btn-green:active {
+      box-shadow: 0 2px 0 #15803d, 0 4px 10px rgba(22, 163, 74, 0.3);
+    }
+
+    .btn-red {
+      background: linear-gradient(180deg, #f87171 0%, #dc2626 100%);
+      box-shadow: 0 6px 0 #991b1b, 0 10px 20px rgba(220, 38, 38, 0.35);
+      color: white;
+    }
+    .btn-red:active {
+      box-shadow: 0 2px 0 #991b1b, 0 4px 10px rgba(220, 38, 38, 0.3);
+    }
+
+    .btn-gold {
+      background: linear-gradient(180deg, #fbbf24 0%, #d97706 100%);
+      box-shadow: 0 6px 0 #b45309, 0 10px 20px rgba(217, 119, 6, 0.35);
+      color: #fff;
+    }
+    .btn-gold:active {
+      box-shadow: 0 2px 0 #b45309;
+    }
+
+    .btn-blue {
+      background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+      box-shadow: 0 5px 0 #0369a1, 0 8px 16px rgba(2, 132, 199, 0.3);
+      color: white;
+    }
+    .btn-blue:active {
+      box-shadow: 0 2px 0 #0369a1;
+    }
+
+    .btn-purple {
+      background: linear-gradient(180deg, #c084fc 0%, #9333ea 100%);
+      box-shadow: 0 5px 0 #6b21a8, 0 8px 16px rgba(147, 51, 234, 0.3);
+      color: white;
+    }
+    .btn-purple:active {
+      box-shadow: 0 2px 0 #6b21a8;
+    }
+
+    /* Twinkling String Lights */
+    .bulb {
+      width: 14px;
+      height: 20px;
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      animation: twinkle 1.6s infinite alternate ease-in-out;
+    }
+    .bulb:nth-child(4n+1) { background: #ef4444; box-shadow: 0 0 12px #ef4444; animation-delay: 0s; }
+    .bulb:nth-child(4n+2) { background: #22c55e; box-shadow: 0 0 12px #22c55e; animation-delay: 0.4s; }
+    .bulb:nth-child(4n+3) { background: #facc15; box-shadow: 0 0 12px #facc15; animation-delay: 0.8s; }
+    .bulb:nth-child(4n+4) { background: #38bdf8; box-shadow: 0 0 12px #38bdf8; animation-delay: 1.2s; }
+
+    @keyframes twinkle {
+      0% { opacity: 0.55; transform: scale(0.92); }
+      100% { opacity: 1; transform: scale(1.1); }
+    }
+
+    /* Floating Snowflakes */
+    .snowflake {
+      position: fixed;
+      top: -24px;
+      color: rgba(255, 255, 255, 0.85);
+      pointer-events: none;
+      z-index: 1;
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      to {
+        transform: translateY(105vh) rotate(360deg);
+      }
+    }
+
+    /* Santa Breath Pulse */
+    @keyframes breathPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+    .breathing-active {
+      animation: breathPulse 1.2s infinite ease-in-out;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="pb-12 relative">
+
+  <!-- Decorative Snowflakes Container -->
+  <div id="snow-container" aria-hidden="true"></div>
+
+  <!-- Festive String Lights Top Bar -->
+  <div class="w-full bg-slate-900/90 py-2 px-3 flex justify-around items-center sticky top-0 z-30 shadow-md">
+    <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+    <div class="bulb hidden sm:block"></div><div class="bulb hidden sm:block"></div><div class="bulb hidden sm:block"></div><div class="bulb hidden sm:block"></div>
+    <div class="bulb hidden md:block"></div><div class="bulb hidden md:block"></div><div class="bulb hidden md:block"></div><div class="bulb hidden md:block"></div>
+    <div class="bulb hidden lg:block"></div><div class="bulb hidden lg:block"></div><div class="bulb hidden lg:block"></div><div class="bulb hidden lg:block"></div>
+  </div>
+
+  <!-- Main Container -->
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 pt-4 relative z-10">
+
+    <!-- Header & Quick Action Buttons -->
+    <header class="bg-white/95 backdrop-blur-md rounded-3xl p-4 sm:p-5 shadow-xl border-4 border-red-400 mb-5">
+      <div class="flex flex-col lg:flex-row items-center justify-between gap-4">
+        <!-- Cute Brand Title -->
+        <div class="flex items-center gap-3 text-center lg:text-left">
+          <div class="text-4xl sm:text-5xl bg-red-100 p-3 rounded-2xl border-2 border-red-300 shadow-inner select-none">
+            🎅
+          </div>
+          <div>
+            <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold text-red-600 tracking-tight leading-tight">
+              Merry Christmas Breath Challenge!
+            </h1>
+            <p class="text-sm sm:text-base font-bold text-emerald-700">
+              🎄 Hold your breath &amp; say <span class="underline decoration-wavy decoration-red-400">"MERRYYYYY CHRISTMAAAAAS!"</span> 🎶
+            </p>
+          </div>
+        </div>
+
+        <!-- Classroom Feature Buttons (Hypersensitive Touch) -->
+        <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 w-full lg:w-auto">
+          <!-- Sound FX On/Off Toggle -->
+          <button id="btn-sound-toggle"
+            class="btn-tactile flex items-center gap-2 px-4 py-3 rounded-2xl font-extrabold text-base sm:text-lg border-2 transition-colors bg-emerald-500 text-white border-emerald-700 shadow-md">
+            <span id="sound-icon" class="text-xl">🔊</span>
+            <span id="sound-label">SFX: ON</span>
+          </button>
+
+          <!-- Play Jingle Bells Video Button -->
+          <button id="btn-open-song"
+            class="btn-tactile btn-red flex items-center gap-2 px-4 py-3 rounded-2xl font-extrabold text-base sm:text-lg">
+            <span class="text-xl">🎵</span>
+            <span>Play Christmas Song</span>
+          </button>
+
+          <!-- Guess the Next Word (Fill in the Blanks) Button -->
+          <button id="btn-open-lyrics"
+            class="btn-tactile btn-purple flex items-center gap-2 px-4 py-3 rounded-2xl font-extrabold text-base sm:text-lg">
+            <span class="text-xl">🧩</span>
+            <span>Guess Next Word!</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Toast / Feedback Notification Banner -->
+    <div id="toast-banner" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden">
+      <div class="bg-slate-900 text-white px-6 py-3.5 rounded-full font-extrabold text-base sm:text-lg shadow-2xl border-2 border-amber-400 flex items-center gap-2.5">
+        <span id="toast-emoji">🎄</span>
+        <span id="toast-text">Saved!</span>
+      </div>
+    </div>
+
+    <!-- Main Two-Column Smartboard Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+      <!-- LEFT COLUMN (7 cols): Stopwatch / Timer + Student Entry -->
+      <div class="lg:col-span-7 space-y-5">
+
+        <!-- Candy Cane Clock Card -->
+        <div class="candy-border">
+          <div class="candy-inner p-4 sm:p-6">
+
+            <!-- Mode Switcher Tabs: Stopwatch vs Timer -->
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <div class="inline-flex bg-slate-100 p-1.5 rounded-2xl border-2 border-slate-200 w-full sm:w-auto">
+                <button id="tab-stopwatch"
+                  class="btn-tactile flex-1 sm:flex-initial px-4 py-2.5 rounded-xl font-extrabold text-base sm:text-lg bg-red-500 text-white shadow">
+                  ⏱️ Breath Stopwatch
+                </button>
+                <button id="tab-timer"
+                  class="btn-tactile flex-1 sm:flex-initial px-4 py-2.5 rounded-xl font-extrabold text-base sm:text-lg text-slate-600 hover:text-slate-900">
+                  ⏳ Countdown Timer
+                </button>
+              </div>
+
+              <!-- Active Finalist Indicator Badge (if timing a finalist) -->
+              <div id="active-finalist-badge" class="hidden items-center gap-2 bg-amber-100 border-2 border-amber-400 text-amber-900 px-3.5 py-1.5 rounded-2xl font-extrabold text-sm">
+                <span>🏆 Final Round Player:</span>
+                <span id="active-finalist-name" class="underline">Player 1</span>
+                <button id="btn-clear-finalist-target" class="ml-1 bg-amber-300 hover:bg-amber-400 px-2 py-0.5 rounded-lg text-xs">✕</button>
+              </div>
+            </div>
+
+            <!-- Countdown Timer Presets (Visible only in Timer Mode) -->
+            <div id="timer-controls-panel" class="hidden mb-4 bg-sky-50 border-2 border-sky-200 rounded-2xl p-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="font-extrabold text-sky-900 text-sm sm:text-base">Quick Presets:</span>
+                <div class="flex flex-wrap gap-2">
+                  <button data-preset="15" class="timer-preset btn-tactile bg-white hover:bg-sky-100 border-2 border-sky-300 text-sky-800 font-extrabold px-3 py-1.5 rounded-xl text-sm sm:text-base">15s</button>
+                  <button data-preset="30" class="timer-preset btn-tactile bg-white hover:bg-sky-100 border-2 border-sky-300 text-sky-800 font-extrabold px-3 py-1.5 rounded-xl text-sm sm:text-base">30s</button>
+                  <button data-preset="45" class="timer-preset btn-tactile bg-white hover:bg-sky-100 border-2 border-sky-300 text-sky-800 font-extrabold px-3 py-1.5 rounded-xl text-sm sm:text-base">45s</button>
+                  <button data-preset="60" class="timer-preset btn-tactile bg-white hover:bg-sky-100 border-2 border-sky-300 text-sky-800 font-extrabold px-3 py-1.5 rounded-xl text-sm sm:text-base">1m</button>
+                  <button data-preset="120" class="timer-preset btn-tactile bg-white hover:bg-sky-100 border-2 border-sky-300 text-sky-800 font-extrabold px-3 py-1.5 rounded-xl text-sm sm:text-base">2m</button>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <input id="custom-min" type="number" min="0" max="59" value="0" aria-label="Minutes"
+                    class="w-14 text-center font-extrabold text-base border-2 border-sky-300 rounded-xl py-1 bg-white">
+                  <span class="font-black text-sky-800">:</span>
+                  <input id="custom-sec" type="number" min="0" max="59" value="30" aria-label="Seconds"
+                    class="w-14 text-center font-extrabold text-base border-2 border-sky-300 rounded-xl py-1 bg-white">
+                  <button id="btn-set-custom-timer" class="btn-tactile btn-blue px-3 py-1.5 rounded-xl font-extrabold text-sm">Set</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Giant Digital Display + Santa Breath Mascot -->
+            <div class="relative bg-gradient-to-b from-slate-900 to-slate-800 rounded-3xl p-5 sm:p-7 text-center border-4 border-amber-400 shadow-inner mb-5 overflow-hidden">
+              <!-- Decorative corner holly -->
+              <div class="absolute top-3 left-4 text-2xl sm:text-3xl select-none">❄️</div>
+              <div class="absolute top-3 right-4 text-2xl sm:text-3xl select-none">🎄</div>
+
+              <div class="flex flex-col items-center justify-center">
+                <div id="santa-mascot" class="text-5xl sm:text-6xl mb-2 transition-transform select-none">
+                  🎅
+                </div>
+                <div id="status-badge" class="inline-block px-3.5 py-1 rounded-full text-xs sm:text-sm font-extrabold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 mb-2">
+                  Ready for Deep Breath!
+                </div>
+
+                <!-- Main Time Readout -->
+                <div id="clock-display"
+                  class="font-display font-bold text-5xl sm:text-7xl md:text-8xl text-white tracking-wider tabular-nums drop-shadow-[0_4px_12px_rgba(250,204,21,0.35)] no-select">
+                  00:00.00
+                </div>
+
+                <!-- Visual Breath Meter Bar -->
+                <div class="w-full max-w-md mt-4 bg-slate-700/80 h-4 rounded-full overflow-hidden p-0.5 border border-slate-600">
+                  <div id="breath-progress-bar" class="h-full w-0 rounded-full bg-gradient-to-r from-emerald-400 via-amber-400 to-red-500 transition-all duration-100"></div>
+                </div>
+                <p id="breath-encouragement" class="text-amber-300 font-bold text-xs sm:text-sm mt-1.5">
+                  Tap START when the student begins saying "Merry Christmas!"
+                </p>
+              </div>
+            </div>
+
+            <!-- Giant Smartboard Action Buttons (START / STOP / RESET) -->
+            <div class="grid grid-cols-3 gap-3 sm:gap-4 mb-5">
+              <button id="btn-start-stop"
+                class="btn-tactile btn-green col-span-2 py-5 sm:py-6 rounded-2xl font-display font-bold text-2xl sm:text-3xl tracking-wide flex items-center justify-center gap-3">
+                <span id="start-stop-icon">▶️</span>
+                <span id="start-stop-text">START</span>
+              </button>
+
+              <button id="btn-reset-clock"
+                class="btn-tactile bg-slate-200 hover:bg-slate-300 text-slate-800 border-b-4 border-slate-400 py-5 sm:py-6 rounded-2xl font-display font-bold text-xl sm:text-2xl flex items-center justify-center gap-2">
+                <span>🔄</span>
+                <span>RESET</span>
+              </button>
+            </div>
+
+            <!-- Student Name, Editable Grade Level & Save Score Box -->
+            <div class="bg-amber-50 border-3 border-amber-300 rounded-2xl p-4 sm:p-5">
+              <div class="flex items-center justify-between mb-3">
+                <h2 class="font-display font-bold text-lg sm:text-xl text-amber-900 flex items-center gap-2">
+                  <span>📝</span> Record Student Score
+                </h2>
+                <button id="btn-edit-grades-modal"
+                  class="btn-tactile bg-white hover:bg-amber-100 border-2 border-amber-400 text-amber-900 font-extrabold text-xs sm:text-sm px-3 py-1.5 rounded-xl flex items-center gap-1.5 shadow-sm">
+                  <span>✏️</span> Edit Grade Names
+                </button>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+                <!-- Student Name Input -->
+                <div class="sm:col-span-5">
+                  <label for="student-name-input" class="block text-xs font-extrabold uppercase text-amber-800 mb-1">Student Name</label>
+                  <input id="student-name-input" type="text" placeholder="e.g. Chloe / Leo..."
+                    class="w-full px-4 py-3 rounded-xl border-2 border-amber-300 focus:border-red-500 focus:outline-none font-extrabold text-base sm:text-lg bg-white text-slate-800" />
+                </div>
+
+                <!-- Grade Level Selector (Grades 1-6 Editable) -->
+                <div class="sm:col-span-4">
+                  <label for="grade-select" class="block text-xs font-extrabold uppercase text-amber-800 mb-1">Grade Level</label>
+                  <select id="grade-select"
+                    class="w-full px-3 py-3 rounded-xl border-2 border-amber-300 focus:border-red-500 focus:outline-none font-extrabold text-base sm:text-lg bg-white text-slate-800">
+                    <!-- Populated dynamically -->
+                  </select>
+                </div>
+
+                <!-- Save Score Button -->
+                <div class="sm:col-span-3 flex items-end">
+                  <button id="btn-save-score"
+                    class="btn-tactile btn-gold w-full py-3 px-4 rounded-xl font-display font-bold text-lg sm:text-xl flex items-center justify-center gap-1.5">
+                    <span>💾</span>
+                    <span>SAVE</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+      <!-- RIGHT COLUMN (5 cols): Grade Winners Leaderboard & 1-6 Final Rounds Showdown -->
+      <div class="lg:col-span-5 space-y-5">
+
+        <div class="bg-white/95 backdrop-blur-md rounded-3xl p-4 sm:p-5 shadow-xl border-4 border-emerald-500">
+          <!-- Main Right Panel Tabs: Grade Leaderboard vs Final Rounds (1-6 Players) -->
+          <div class="grid grid-cols-2 gap-2 bg-emerald-50 p-1.5 rounded-2xl border-2 border-emerald-200 mb-4">
+            <button id="right-tab-leaderboard"
+              class="btn-tactile py-2.5 px-3 rounded-xl font-display font-bold text-base sm:text-lg bg-emerald-600 text-white shadow">
+              🏅 Grade Winners
+            </button>
+            <button id="right-tab-finals"
+              class="btn-tactile py-2.5 px-3 rounded-xl font-display font-bold text-base sm:text-lg text-emerald-800 hover:bg-emerald-100">
+              🏆 Final Rounds (1-6)
+            </button>
+          </div>
+
+          <!-- VIEW A: GRADE WINNERS & SAVED HISTORY -->
+          <div id="panel-leaderboard">
+            <!-- Grade Filter Pills -->
+            <div class="flex flex-wrap gap-1.5 mb-3" id="grade-filter-pills">
+              <!-- Populated dynamically: All + Grades 1-6 -->
+            </div>
+
+            <!-- Highlighted Grade Level Winner Banner -->
+            <div id="grade-winner-card"
+              class="bg-gradient-to-r from-amber-100 via-yellow-100 to-amber-100 border-2 border-amber-400 rounded-2xl p-3.5 mb-4 flex items-center justify-between shadow-sm">
+              <div class="flex items-center gap-3">
+                <div class="text-3xl sm:text-4xl">👑</div>
+                <div>
+                  <div id="winner-card-subtitle" class="text-xs font-extrabold uppercase tracking-wider text-amber-800">
+                    Current Overall Leader
+                  </div>
+                  <div id="winner-card-name" class="font-display font-bold text-lg sm:text-xl text-slate-900">
+                    No records yet!
+                  </div>
+                </div>
+              </div>
+              <div class="text-right">
+                <div id="winner-card-time" class="font-display font-bold text-xl sm:text-2xl text-red-600 tabular-nums">
+                  --:--.--
+                </div>
+                <div id="winner-card-grade" class="text-xs font-extrabold text-emerald-700"></div>
+              </div>
+            </div>
+
+            <!-- Saved Records List Header -->
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500">
+                Saved Scores (<span id="records-count">0</span>) — Tap ✏️ to Edit
+              </span>
+              <button id="btn-clear-all-records"
+                class="btn-tactile text-xs font-extrabold text-red-600 hover:bg-red-50 px-2.5 py-1 rounded-lg border border-red-200">
+                🗑️ Clear All
+              </button>
+            </div>
+
+            <!-- Scrollable Leaderboard List -->
+            <div id="records-list" class="space-y-2 max-h-[420px] overflow-y-auto pr-1">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <!-- VIEW B: FINAL ROUNDS (1-6 PLAYERS EDITABLE) -->
+          <div id="panel-finals" class="hidden">
+            <div class="bg-purple-50 border-2 border-purple-200 rounded-2xl p-3 mb-3">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <div class="flex items-center gap-2">
+                  <span class="font-extrabold text-purple-900 text-sm sm:text-base">Finalists Count:</span>
+                  <select id="finalists-count-select"
+                    class="bg-white border-2 border-purple-400 rounded-xl px-3 py-1 font-extrabold text-base text-purple-900">
+                    <option value="1">1 Player</option>
+                    <option value="2">2 Players</option>
+                    <option value="3">3 Players</option>
+                    <option value="4">4 Players</option>
+                    <option value="5">5 Players</option>
+                    <option value="6" selected>6 Players</option>
+                  </select>
+                </div>
+
+                <button id="btn-auto-import-winners"
+                  class="btn-tactile btn-gold text-xs sm:text-sm font-extrabold px-3 py-2 rounded-xl flex items-center gap-1.5">
+                  <span>✨</span> Auto-Fill Grade 1–6 Winners
+                </button>
+              </div>
+              <p class="text-xs font-bold text-purple-700">
+                Tap any finalist's name/grade to edit, or tap <strong>⏱️ Time</strong> to run their Final Round breath!
+              </p>
+            </div>
+
+            <!-- Grand Champion Banner -->
+            <div id="grand-champion-banner"
+              class="hidden bg-gradient-to-r from-red-500 via-amber-500 to-emerald-600 text-white rounded-2xl p-3.5 mb-3 shadow-lg border-2 border-yellow-300">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                  <span class="text-3xl">🏆</span>
+                  <div>
+                    <div class="text-xs font-extrabold uppercase tracking-wider text-yellow-200">Grand Champion</div>
+                    <div id="grand-champ-name" class="font-display font-bold text-lg sm:text-xl leading-tight">Winner</div>
+                  </div>
+                </div>
+                <div id="grand-champ-time" class="font-display font-bold text-xl sm:text-2xl tabular-nums">00:00.00</div>
+              </div>
+            </div>
+
+            <!-- Editable Finalists Cards (1 to 6) -->
+            <div id="finalists-container" class="space-y-2.5 max-h-[430px] overflow-y-auto pr-1">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- MODAL 1: YOUTUBE CHRISTMAS SONG PLAYER (Jingle Bells - Super Simple Songs) -->
+  <div id="modal-song" class="fixed inset-0 bg-slate-900/75 backdrop-blur-sm z-50 hidden items-center justify-center p-3 sm:p-6">
+    <div class="bg-white rounded-3xl max-w-3xl w-full border-4 border-red-500 shadow-2xl overflow-hidden">
+      <div class="bg-red-500 text-white px-5 py-3.5 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="text-2xl">🎵</span>
+          <h2 class="font-display font-bold text-xl sm:text-2xl">Jingle Bells — Christmas Song</h2>
+        </div>
+        <button id="btn-close-song" class="btn-tactile bg-white text-red-600 font-black px-3.5 py-1.5 rounded-xl text-base shadow">
+          ✕ Close
+        </button>
+      </div>
+      <div class="p-4 sm:p-5 bg-slate-900">
+        <div class="relative w-full overflow-hidden rounded-2xl border-2 border-slate-700" style="padding-top: 56.25%;">
+          <iframe id="youtube-iframe"
+            class="absolute inset-0 w-full h-full"
+            src=""
+            title="Jingle Bells | Christmas Song | Super Simple Songs"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-slate-300">
+          <span>🎄 Tip: Sing along or open on YouTube if school network restricts embeds.</span>
+          <a href="https://www.youtube.com/watch?v=4YBGRGBj7_w" target="_blank" rel="noopener noreferrer"
+            class="bg-red-600 hover:bg-red-500 text-white font-extrabold px-3.5 py-1.5 rounded-xl">
+            Open in YouTube ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: GUESS THE NEXT WORD (Fill in the Blanks with Auto-Pausing Jingle Bells Song) -->
+  <div id="modal-lyrics" class="fixed inset-0 bg-slate-900/75 backdrop-blur-sm z-50 hidden items-center justify-center p-2 sm:p-5">
+    <div class="bg-white rounded-3xl max-w-4xl w-full border-4 border-purple-500 shadow-2xl overflow-hidden max-h-[95vh] flex flex-col">
+      <!-- Top Header -->
+      <div class="bg-gradient-to-r from-purple-600 via-indigo-600 to-purple-700 text-white px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2 shrink-0">
+        <div class="flex items-center gap-2.5">
+          <span class="text-2xl sm:text-3xl">🎶</span>
+          <div>
+            <h2 class="font-display font-bold text-lg sm:text-2xl leading-tight">Guess the Next Word!</h2>
+            <p class="text-xs font-bold text-purple-200">Sing along — music STOPS right at the blank!</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <!-- Toggle Multiple Choice (Grades 1-2) vs Open Shout-Out Mode -->
+          <button id="btn-toggle-choices"
+            class="btn-tactile bg-amber-400 text-amber-950 font-extrabold px-3 py-1.5 rounded-xl text-xs sm:text-sm shadow">
+            🎯 Choices: ON
+          </button>
+          <!-- Edit / Custom Lyric Button -->
+          <button id="btn-edit-lyric-line"
+            class="btn-tactile bg-white/20 hover:bg-white/30 text-white font-extrabold px-3 py-1.5 rounded-xl text-xs sm:text-sm">
+            ✏️ Edit
+          </button>
+          <span id="lyric-progress-badge" class="bg-white/20 px-3 py-1 rounded-full font-extrabold text-xs sm:text-sm">1 / 12</span>
+          <button id="btn-close-lyrics"
+            class="btn-tactile bg-white text-purple-700 font-black px-3.5 py-1.5 rounded-xl text-sm sm:text-base shadow">
+            ✕ Close
+          </button>
+        </div>
+      </div>
+
+      <!-- Scrollable Body -->
+      <div class="p-4 sm:p-6 text-center overflow-y-auto space-y-4">
+
+        <!-- Music & Karaoke Status Strip -->
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-purple-100/80 border-2 border-purple-200 rounded-2xl px-4 py-2.5">
+          <div class="flex items-center gap-2">
+            <span id="song-status-icon" class="text-2xl">🎵</span>
+            <span id="song-status-text" class="font-extrabold text-sm sm:text-base text-purple-900">
+              Playing Jingle Bells... Sing along!
+            </span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="btn-replay-to-blank"
+              class="btn-tactile btn-blue font-extrabold px-3.5 py-1.5 rounded-xl text-xs sm:text-sm flex items-center gap-1.5">
+              <span>🔁</span>
+              <span>Replay Up to Blank</span>
+            </button>
+            <button id="btn-stop-song-now"
+              class="btn-tactile bg-slate-200 hover:bg-slate-300 text-slate-800 font-extrabold px-3 py-1.5 rounded-xl text-xs sm:text-sm">
+              ⏹️ Stop
+            </button>
+          </div>
+        </div>
+
+        <!-- Karaoke Word-by-Word Lyric Card -->
+        <div id="lyric-stage-card" class="bg-gradient-to-b from-sky-50 via-white to-purple-50 border-4 border-purple-200 rounded-3xl p-5 sm:p-7 shadow-inner transition-all">
+          <div class="text-4xl sm:text-5xl mb-3 select-none" id="lyric-emoji">❄️</div>
+
+          <!-- Synchronized Karaoke Words Container -->
+          <div id="lyric-karaoke-words" class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 min-h-[76px] my-2">
+            <!-- Populated word-by-word dynamically -->
+          </div>
+
+          <p id="lyric-hint" class="text-sm sm:text-base font-bold text-slate-500 mt-4">
+            💡 Hint: White winter flakes falling from the sky!
+          </p>
+        </div>
+
+        <!-- Optional Cute Choice Buttons (Shown when Choices: ON, great for Grades 1-2) -->
+        <div id="lyric-choices-wrapper">
+          <div id="lyric-choices-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Inline Custom Lyric Editor (Hidden by default) -->
+        <div id="lyric-custom-editor" class="hidden bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 text-left space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="font-display font-bold text-base text-amber-900">✏️ Customize This Lyric &amp; Blank Word</span>
+            <button id="btn-close-custom-editor" class="text-xs font-extrabold text-amber-800 underline">Done</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div>
+              <label class="block text-xs font-extrabold text-amber-800 mb-1">Words Before Blank</label>
+              <input id="custom-lyric-before" type="text" class="w-full px-3 py-2 rounded-xl border-2 border-amber-300 font-bold text-sm bg-white" />
+            </div>
+            <div>
+              <label class="block text-xs font-extrabold text-red-700 mb-1">Missing Blank Word</label>
+              <input id="custom-lyric-answer" type="text" class="w-full px-3 py-2 rounded-xl border-2 border-red-300 font-extrabold text-sm bg-white" />
+            </div>
+            <div>
+              <label class="block text-xs font-extrabold text-amber-800 mb-1">Words After Blank</label>
+              <input id="custom-lyric-after" type="text" class="w-full px-3 py-2 rounded-xl border-2 border-amber-300 font-bold text-sm bg-white" />
+            </div>
+          </div>
+          <div class="flex justify-end">
+            <button id="btn-apply-custom-lyric" class="btn-tactile btn-green font-extrabold px-4 py-2 rounded-xl text-sm">
+              ✅ Update &amp; Play Line
+            </button>
+          </div>
+        </div>
+
+        <!-- Bottom Controls: Previous / Reveal & Finish Song / Next Lyric -->
+        <div class="flex flex-wrap items-center justify-between gap-2.5 pt-2 border-t border-slate-200">
+          <button id="btn-prev-lyric"
+            class="btn-tactile bg-slate-200 hover:bg-slate-300 text-slate-800 font-extrabold px-4 sm:px-5 py-3 rounded-2xl text-sm sm:text-lg">
+            ⬅️ Previous
+          </button>
+
+          <button id="btn-reveal-lyric"
+            class="btn-tactile btn-gold font-extrabold px-5 sm:px-6 py-3 rounded-2xl text-sm sm:text-lg flex items-center gap-2">
+            <span>👀</span>
+            <span>Reveal &amp; Finish Song!</span>
+          </button>
+
+          <button id="btn-next-lyric"
+            class="btn-tactile btn-green font-extrabold px-5 sm:px-6 py-3 rounded-2xl text-sm sm:text-lg">
+            Next Lyric ➡️
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: EDIT GRADE LEVEL NAMES (Grades 1 to 6) -->
+  <div id="modal-edit-grades" class="fixed inset-0 bg-slate-900/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full border-4 border-amber-400 shadow-2xl overflow-hidden">
+      <div class="bg-amber-400 text-amber-950 px-5 py-3.5 flex items-center justify-between">
+        <h2 class="font-display font-bold text-xl">✏️ Edit Grade Levels (1–6)</h2>
+        <button id="btn-close-edit-grades" class="btn-tactile bg-white text-amber-900 font-black px-3 py-1 rounded-xl">✕</button>
+      </div>
+      <div class="p-5 space-y-3" id="grade-inputs-container">
+        <!-- Populated dynamically -->
+      </div>
+      <div class="px-5 pb-5 flex justify-end gap-2">
+        <button id="btn-reset-default-grades" class="btn-tactile bg-slate-200 text-slate-700 font-extrabold px-4 py-2.5 rounded-xl text-sm">
+          Reset Default
+        </button>
+        <button id="btn-save-grades" class="btn-tactile btn-green font-extrabold px-5 py-2.5 rounded-xl text-base">
+          💾 Save Grades
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: EDIT EXISTING SCORE RECORD -->
+  <div id="modal-edit-record" class="fixed inset-0 bg-slate-900/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full border-4 border-emerald-500 shadow-2xl overflow-hidden">
+      <div class="bg-emerald-500 text-white px-5 py-3.5 flex items-center justify-between">
+        <h2 class="font-display font-bold text-xl">✏️ Edit Student Record</h2>
+        <button id="btn-close-edit-record" class="btn-tactile bg-white text-emerald-700 font-black px-3 py-1 rounded-xl">✕</button>
+      </div>
+      <div class="p-5 space-y-3">
+        <input type="hidden" id="edit-record-id" />
+        <div>
+          <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Student Name</label>
+          <input id="edit-record-name" type="text" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-300 font-extrabold text-base" />
+        </div>
+        <div>
+          <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Grade Level</label>
+          <select id="edit-record-grade" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-300 font-extrabold text-base"></select>
+        </div>
+        <div>
+          <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Breath Time (Seconds, e.g. 14.52)</label>
+          <input id="edit-record-seconds" type="number" step="0.01" min="0" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-300 font-extrabold text-base" />
+        </div>
+      </div>
+      <div class="px-5 pb-5 flex justify-end gap-2">
+        <button id="btn-cancel-edit-record" class="btn-tactile bg-slate-200 text-slate-700 font-extrabold px-4 py-2.5 rounded-xl">Cancel</button>
+        <button id="btn-confirm-edit-record" class="btn-tactile btn-green font-extrabold px-5 py-2.5 rounded-xl">💾 Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONFIRMATION DIALOG MODAL (Replaces browser confirm()) -->
+  <div id="modal-confirm" class="fixed inset-0 bg-slate-900/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full border-4 border-red-400 shadow-2xl p-5 text-center">
+      <div class="text-4xl mb-2">⚠️</div>
+      <h3 id="confirm-title" class="font-display font-bold text-xl text-slate-900 mb-1">Are you sure?</h3>
+      <p id="confirm-message" class="text-sm font-bold text-slate-600 mb-5">This action cannot be undone.</p>
+      <div class="flex justify-center gap-3">
+        <button id="btn-confirm-no" class="btn-tactile bg-slate-200 text-slate-800 font-extrabold px-5 py-2.5 rounded-xl">Cancel</button>
+        <button id="btn-confirm-yes" class="btn-tactile btn-red font-extrabold px-5 py-2.5 rounded-xl">Yes, Do It</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * =========================================================================
+     * SANTA'S LONGEST MERRY CHRISTMAS BREATH CHALLENGE
+     * Smartboard & iPad Hypersensitive Touch Classroom App
+     * =========================================================================
+     */
+
+    // -------------------------------------------------------------------------
+    // 1. WEB AUDIO API SYNTHESIZED SOUND EFFECTS (Zero External Audio Files)
+    // -------------------------------------------------------------------------
+    const SoundFX = (() => {
+      let ctx = null;
+      let enabled = true;
+
+      function getContext() {
+        if (!ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) ctx = new AudioCtx();
+        }
+        if (ctx && ctx.state === 'suspended') {
+          ctx.resume();
+        }
+        return ctx;
+      }
+
+      function playTone(freq, type = 'sine', duration = 0.15, volume = 0.25, delay = 0) {
+        if (!enabled) return;
+        const audio = getContext();
+        if (!audio) return;
+
+        const now = audio.currentTime + delay;
+        const osc = audio.createOscillator();
+        const gain = audio.createGain();
+
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(volume, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+        osc.connect(gain);
+        gain.connect(audio.destination);
+
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+      }
+
+      return {
+        isEnabled: () => enabled,
+        setEnabled: (val) => { enabled = val; },
+        tap: () => playTone(620, 'triangle', 0.07, 0.18),
+        start: () => {
+          // Cheerful sleigh-bell rising arpeggio
+          playTone(523.25, 'triangle', 0.14, 0.25, 0);     // C5
+          playTone(659.25, 'triangle', 0.14, 0.25, 0.07);  // E5
+          playTone(783.99, 'triangle', 0.22, 0.28, 0.14);  // G5
+          playTone(1046.5, 'sine', 0.3, 0.22, 0.21);       // C6
+        },
+        stop: () => {
+          // Crisp chime stop
+          playTone(783.99, 'sine', 0.16, 0.25, 0);
+          playTone(523.25, 'sine', 0.25, 0.25, 0.1);
+        },
+        save: () => {
+          // Festive "Jingle" fanfare
+          const notes = [659.25, 659.25, 659.25, 659.25, 659.25, 659.25, 659.25, 783.99, 523.25, 587.33, 659.25];
+          const times = [0, 0.12, 0.24, 0.42, 0.54, 0.66, 0.84, 0.96, 1.08, 1.20, 1.32];
+          notes.forEach((n, i) => playTone(n, 'triangle', 0.14, 0.22, times[i]));
+        },
+        correct: () => {
+          playTone(587.33, 'triangle', 0.12, 0.25, 0);
+          playTone(783.99, 'triangle', 0.12, 0.25, 0.09);
+          playTone(1046.5, 'triangle', 0.35, 0.28, 0.18);
+        },
+        wrong: () => {
+          playTone(260, 'sawtooth', 0.18, 0.18, 0);
+          playTone(210, 'sawtooth', 0.28, 0.18, 0.14);
+        },
+        alarm: () => {
+          for (let i = 0; i < 4; i++) {
+            playTone(880, 'square', 0.15, 0.22, i * 0.24);
+            playTone(1174.66, 'square', 0.15, 0.22, i * 0.24 + 0.12);
+          }
+        },
+        // Warm piano-like note + subtle sleigh bell shimmer for Jingle Bells karaoke
+        songNote: (freq, durationSec = 0.32, isBlankFreeze = false) => {
+          if (!enabled) return;
+          const audio = getContext();
+          if (!audio) return;
+          const now = audio.currentTime;
+
+          if (isBlankFreeze) {
+            // Playful "record-scratch / mystery freeze" chime when hitting the blank!
+            playTone(587.33, 'triangle', 0.11, 0.24, 0);
+            playTone(880, 'sine', 0.28, 0.26, 0.08);
+            return;
+          }
+
+          // Main warm melody voice
+          const osc = audio.createOscillator();
+          const subOsc = audio.createOscillator();
+          const gain = audio.createGain();
+
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now);
+
+          subOsc.type = 'sine';
+          subOsc.frequency.setValueAtTime(freq * 2, now); // Octave sparkle
+
+          const subGain = audio.createGain();
+          subGain.gain.setValueAtTime(0.06, now);
+          subGain.gain.exponentialRampToValueAtTime(0.001, now + durationSec * 0.8);
+
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(0.26, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + durationSec * 0.95);
+
+          osc.connect(gain);
+          subOsc.connect(subGain);
+          subGain.connect(gain);
+          gain.connect(audio.destination);
+
+          osc.start(now);
+          subOsc.start(now);
+          osc.stop(now + durationSec);
+          subOsc.stop(now + durationSec);
+        }
+      };
+    })();
+
+    // -------------------------------------------------------------------------
+    // 2. PERSISTENT STATE & DEFAULT DATA (LOCALSTORAGE)
+    // -------------------------------------------------------------------------
+    const STORAGE_KEY = 'santa_christmas_breath_game_v1';
+
+    const DEFAULT_GRADES = [
+      { id: 'g1', name: 'Grade 1' },
+      { id: 'g2', name: 'Grade 2' },
+      { id: 'g3', name: 'Grade 3' },
+      { id: 'g4', name: 'Grade 4' },
+      { id: 'g5', name: 'Grade 5' },
+      { id: 'g6', name: 'Grade 6' }
+    ];
+
+    const DEFAULT_FINALISTS = [
+      { slot: 1, name: 'Player 1', label: 'Grade 1', ms: 0 },
+      { slot: 2, name: 'Player 2', label: 'Grade 2', ms: 0 },
+      { slot: 3, name: 'Player 3', label: 'Grade 3', ms: 0 },
+      { slot: 4, name: 'Player 4', label: 'Grade 4', ms: 0 },
+      { slot: 5, name: 'Player 5', label: 'Grade 5', ms: 0 },
+      { slot: 6, name: 'Player 6', label: 'Grade 6', ms: 0 }
+    ];
+
+    function loadAppState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return null;
+        return JSON.parse(raw);
+      } catch (e) {
+        return null;
+      }
+    }
+
+    const savedData = loadAppState();
+    let grades = savedData?.grades || structuredClone(DEFAULT_GRADES);
+    let records = savedData?.records || [];
+    let finalistsCount = savedData?.finalistsCount || 6;
+    let finalists = savedData?.finalists || structuredClone(DEFAULT_FINALISTS);
+    if (savedData && typeof savedData.soundEnabled === 'boolean') {
+      SoundFX.setEnabled(savedData.soundEnabled);
+    }
+
+    function persistAll() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          grades,
+          records,
+          finalistsCount,
+          finalists,
+          soundEnabled: SoundFX.isEnabled()
+        }));
+      } catch (e) {
+        // Ignore storage quota issues
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // 3. HYPERSENSITIVE SMARTBOARD / IPAD TOUCH HELPER
+    // -------------------------------------------------------------------------
+    function onFastTap(el, handler) {
+      if (!el) return;
+      let lastTrigger = 0;
+      el.addEventListener('pointerdown', (e) => {
+        if (e.button !== undefined && e.button !== 0) return;
+        const now = performance.now();
+        if (now - lastTrigger < 180) return; // Prevent double-fire bounce
+        lastTrigger = now;
+        handler(e);
+      });
+    }
+
+    function showToast(emoji, text) {
+      const banner = document.getElementById('toast-banner');
+      document.getElementById('toast-emoji').textContent = emoji;
+      document.getElementById('toast-text').textContent = text;
+      banner.classList.remove('hidden');
+      clearTimeout(banner._timer);
+      banner._timer = setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 2600);
+    }
+
+    // Custom Confirmation Dialog (No browser confirm())
+    let pendingConfirmCallback = null;
+    function askConfirm(title, message, onYes) {
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-message').textContent = message;
+      pendingConfirmCallback = onYes;
+      const modal = document.getElementById('modal-confirm');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    onFastTap(document.getElementById('btn-confirm-no'), () => {
+      SoundFX.tap();
+      const modal = document.getElementById('modal-confirm');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      pendingConfirmCallback = null;
+    });
+
+    onFastTap(document.getElementById('btn-confirm-yes'), () => {
+      SoundFX.tap();
+      const modal = document.getElementById('modal-confirm');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      if (pendingConfirmCallback) pendingConfirmCallback();
+      pendingConfirmCallback = null;
+    });
+
+    // -------------------------------------------------------------------------
+    // 4. CLOCK ENGINE (STOPWATCH & COUNTDOWN TIMER)
+    // -------------------------------------------------------------------------
+    let clockMode = 'stopwatch'; // 'stopwatch' | 'timer'
+    let isRunning = false;
+    let elapsedMs = 0;           // Used in stopwatch mode
+    let timerDurationMs = 30000; // Default 30s in timer mode
+    let timerRemainingMs = 30000;
+    let lastTimestamp = 0;
+    let rafId = null;
+    let activeFinalistIndex = null; // If non-null, saving updates that finalist slot too
+
+    const clockDisplay = document.getElementById('clock-display');
+    const santaMascot = document.getElementById('santa-mascot');
+    const statusBadge = document.getElementById('status-badge');
+    const progressBar = document.getElementById('breath-progress-bar');
+    const encouragementEl = document.getElementById('breath-encouragement');
+    const startStopBtn = document.getElementById('btn-start-stop');
+    const startStopIcon = document.getElementById('start-stop-icon');
+    const startStopText = document.getElementById('start-stop-text');
+
+    function formatTimeMs(ms) {
+      const safeMs = Math.max(0, Math.floor(ms));
+      const totalSeconds = Math.floor(safeMs / 1000);
+      const minutes = Math.floor(totalSeconds / 60);
+      const seconds = totalSeconds % 60;
+      const centiseconds = Math.floor((safeMs % 1000) / 10);
+      return `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}.${String(centiseconds).padStart(2, '0')}`;
+    }
+
+    function updateClockUI() {
+      if (clockMode === 'stopwatch') {
+        clockDisplay.textContent = formatTimeMs(elapsedMs);
+        // Progress bar fills over 30 seconds of epic breath
+        const pct = Math.min(100, (elapsedMs / 30000) * 100);
+        progressBar.style.width = `${pct}%`;
+
+        if (isRunning) {
+          const secs = elapsedMs / 1000;
+          if (secs < 5) encouragementEl.textContent = '🎄 Keep going! "MERRYYYYY..."';
+          else if (secs < 10) encouragementEl.textContent = '🎅 Amazing breath! Keep stretching "...CHRISTMAAAAAS!"';
+          else if (secs < 18) encouragementEl.textContent = '🔥 SUPER LUNGS! The crowd goes wild!';
+          else encouragementEl.textContent = '👑 LEGENDARY SANTA BREATH RECORD!!';
+        }
+      } else {
+        clockDisplay.textContent = formatTimeMs(timerRemainingMs);
+        const pct = timerDurationMs > 0 ? Math.max(0, (timerRemainingMs / timerDurationMs) * 100) : 0;
+        progressBar.style.width = `${pct}%`;
+      }
+    }
+
+    function tickClock(now) {
+      if (!isRunning) return;
+      const delta = now - lastTimestamp;
+      lastTimestamp = now;
+
+      if (clockMode === 'stopwatch') {
+        elapsedMs += delta;
+      } else {
+        timerRemainingMs -= delta;
+        if (timerRemainingMs <= 0) {
+          timerRemainingMs = 0;
+          stopClock(true);
+          SoundFX.alarm();
+          statusBadge.textContent = "⏰ TIME'S UP!";
+          statusBadge.className = 'inline-block px-3.5 py-1 rounded-full text-xs sm:text-sm font-extrabold uppercase tracking-wider bg-red-500/30 text-red-200 border border-red-400 mb-2';
+          encouragementEl.textContent = '🎉 Time is up! Great job everyone!';
+          showToast('⏰', "Time's up!");
+          updateClockUI();
+          return;
+        }
+      }
+
+      updateClockUI();
+      rafId = requestAnimationFrame(tickClock);
+    }
+
+    function startClock() {
+      if (isRunning) return;
+      if (clockMode === 'timer' && timerRemainingMs <= 0) {
+        timerRemainingMs = timerDurationMs;
+      }
+      isRunning = true;
+      lastTimestamp = performance.now();
+      SoundFX.start();
+
+      startStopBtn.classList.remove('btn-green');
+      startStopBtn.classList.add('btn-red');
+      startStopIcon.textContent = '⏹️';
+      startStopText.textContent = 'STOP';
+
+      santaMascot.textContent = clockMode === 'stopwatch' ? '😮‍💨' : '⏳';
+      santaMascot.classList.add('breathing-active');
+      statusBadge.textContent = clockMode === 'stopwatch' ? '🎙️ Recording Breath...' : '⏳ Counting Down...';
+      statusBadge.className = 'inline-block px-3.5 py-1 rounded-full text-xs sm:text-sm font-extrabold uppercase tracking-wider bg-amber-400/25 text-amber-200 border border-amber-400/50 mb-2';
+
+      rafId = requestAnimationFrame(tickClock);
+    }
+
+    function stopClock(silent = false) {
+      if (!isRunning) return;
+      isRunning = false;
+      if (rafId) cancelAnimationFrame(rafId);
+      if (!silent) SoundFX.stop();
+
+      startStopBtn.classList.remove('btn-red');
+      startStopBtn.classList.add('btn-green');
+      startStopIcon.textContent = '▶️';
+      startStopText.textContent = 'START';
+
+      santaMascot.textContent = '🎅';
+      santaMascot.classList.remove('breathing-active');
+
+      if (!silent) {
+        statusBadge.textContent = clockMode === 'stopwatch' ? '✅ Breath Finished! Tap SAVE!' : '⏸️ Timer Paused';
+        statusBadge.className = 'inline-block px-3.5 py-1 rounded-full text-xs sm:text-sm font-extrabold uppercase tracking-wider bg-emerald-500/25 text-emerald-200 border border-emerald-400/50 mb-2';
+      }
+    }
+
+    function resetClock() {
+      stopClock(true);
+      SoundFX.tap();
+      if (clockMode === 'stopwatch') {
+        elapsedMs = 0;
+        statusBadge.textContent = 'Ready for Deep Breath!';
+        encouragementEl.textContent = 'Tap START when the student begins saying "Merry Christmas!"';
+      } else {
+        timerRemainingMs = timerDurationMs;
+        statusBadge.textContent = 'Timer Ready!';
+        encouragementEl.textContent = 'Tap START to begin countdown!';
+      }
+      statusBadge.className = 'inline-block px-3.5 py-1 rounded-full text-xs sm:text-sm font-extrabold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 mb-2';
+      updateClockUI();
+    }
+
+    onFastTap(startStopBtn, () => {
+      if (isRunning) stopClock(false);
+      else startClock();
+    });
+
+    onFastTap(document.getElementById('btn-reset-clock'), resetClock);
+
+    // Switch Stopwatch <-> Timer Mode
+    function setClockMode(mode) {
+      if (clockMode === mode) return;
+      stopClock(true);
+      SoundFX.tap();
+      clockMode = mode;
+
+      const tabSw = document.getElementById('tab-stopwatch');
+      const tabTm = document.getElementById('tab-timer');
+      const timerPanel = document.getElementById('timer-controls-panel');
+
+      if (mode === 'stopwatch') {
+        tabSw.className = 'btn-tactile flex-1 sm:flex-initial px-4 py-2.5 rounded-xl font-extrabold text-base sm:text-lg bg-red-500 text-white shadow';
+        tabTm.className = 'btn-tactile flex-1 sm:flex-initial px-4 py-2.5 rounded-xl font-extrabold text-base sm:text-lg text-slate-600 hover:text-slate-900';
+        timerPanel.classList.add('hidden');
+      } else {
+        tabTm.className = 'btn-tactile flex-1 sm:flex-initial px-4 py-2.5 rounded-xl font-extrabold text-base sm:text-lg bg-sky-600 text-white shadow';
+        tabSw.className = 'btn-tactile flex-1 sm:flex-initial px-4 py-2.5 rounded-xl font-extrabold text-base sm:text-lg text-slate-600 hover:text-slate-900';
+        timerPanel.classList.remove('hidden');
+      }
+      resetClock();
+    }
+
+    onFastTap(document.getElementById('tab-stopwatch'), () => setClockMode('stopwatch'));
+    onFastTap(document.getElementById('tab-timer'), () => setClockMode('timer'));
+
+    // Timer Presets & Custom Set
+    document.querySelectorAll('.timer-preset').forEach((btn) => {
+      onFastTap(btn, () => {
+        const secs = parseInt(btn.dataset.preset, 10);
+        timerDurationMs = secs * 1000;
+        timerRemainingMs = timerDurationMs;
+        document.getElementById('custom-min').value = Math.floor(secs / 60);
+        document.getElementById('custom-sec').value = secs % 60;
+        resetClock();
+      });
+    });
+
+    onFastTap(document.getElementById('btn-set-custom-timer'), () => {
+      const mins = Math.max(0, parseInt(document.getElementById('custom-min').value || '0', 10));
+      const secs = Math.max(0, parseInt(document.getElementById('custom-sec').value || '0', 10));
+      const total = (mins * 60 + secs) * 1000;
+      if (total > 0) {
+        timerDurationMs = total;
+        timerRemainingMs = total;
+        resetClock();
+        showToast('⏳', `Timer set to ${mins}m ${secs}s`);
+      }
+    });
+
+    // -------------------------------------------------------------------------
+    // 5. SOUND FX TOGGLE BUTTON
+    // -------------------------------------------------------------------------
+    function refreshSoundToggleUI() {
+      const btn = document.getElementById('btn-sound-toggle');
+      const icon = document.getElementById('sound-icon');
+      const label = document.getElementById('sound-label');
+      if (SoundFX.isEnabled()) {
+        btn.className = 'btn-tactile flex items-center gap-2 px-4 py-3 rounded-2xl font-extrabold text-base sm:text-lg border-2 transition-colors bg-emerald-500 text-white border-emerald-700 shadow-md';
+        icon.textContent = '🔊';
+        label.textContent = 'SFX: ON';
+      } else {
+        btn.className = 'btn-tactile flex items-center gap-2 px-4 py-3 rounded-2xl font-extrabold text-base sm:text-lg border-2 transition-colors bg-slate-200 text-slate-600 border-slate-400 shadow-sm';
+        icon.textContent = '🔇';
+        label.textContent = 'SFX: OFF';
+      }
+    }
+
+    onFastTap(document.getElementById('btn-sound-toggle'), () => {
+      SoundFX.setEnabled(!SoundFX.isEnabled());
+      persistAll();
+      refreshSoundToggleUI();
+      if (SoundFX.isEnabled()) SoundFX.start();
+    });
+
+    // -------------------------------------------------------------------------
+    // 6. GRADE LEVELS (EDITABLE GRADES 1-6) & SAVED SCORES LEADERBOARD
+    // -------------------------------------------------------------------------
+    let selectedFilterGrade = 'ALL'; // 'ALL' or grade.id
+
+    function renderGradeDropdowns() {
+      const mainSelect = document.getElementById('grade-select');
+      const editSelect = document.getElementById('edit-record-grade');
+      const currentMainVal = mainSelect.value;
+
+      mainSelect.innerHTML = '';
+      editSelect.innerHTML = '';
+
+      grades.forEach((g) => {
+        const opt1 = document.createElement('option');
+        opt1.value = g.id;
+        opt1.textContent = g.name;
+        mainSelect.appendChild(opt1);
+
+        const opt2 = document.createElement('option');
+        opt2.value = g.id;
+        opt2.textContent = g.name;
+        editSelect.appendChild(opt2);
+      });
+
+      if (currentMainVal && grades.some(g => g.id === currentMainVal)) {
+        mainSelect.value = currentMainVal;
+      }
+    }
+
+    function renderGradeFilterPills() {
+      const container = document.getElementById('grade-filter-pills');
+      container.innerHTML = '';
+
+      const allPill = document.createElement('button');
+      allPill.className = `btn-tactile px-3 py-1.5 rounded-xl font-extrabold text-xs sm:text-sm border-2 ${
+        selectedFilterGrade === 'ALL'
+          ? 'bg-red-500 text-white border-red-700 shadow-sm'
+          : 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200'
+      }`;
+      allPill.textContent = '🎄 All Grades';
+      onFastTap(allPill, () => {
+        SoundFX.tap();
+        selectedFilterGrade = 'ALL';
+        renderLeaderboard();
+      });
+      container.appendChild(allPill);
+
+      grades.forEach((g) => {
+        const pill = document.createElement('button');
+        pill.className = `btn-tactile px-3 py-1.5 rounded-xl font-extrabold text-xs sm:text-sm border-2 ${
+          selectedFilterGrade === g.id
+            ? 'bg-emerald-600 text-white border-emerald-800 shadow-sm'
+            : 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200'
+        }`;
+        pill.textContent = g.name;
+        onFastTap(pill, () => {
+          SoundFX.tap();
+          selectedFilterGrade = g.id;
+          renderLeaderboard();
+        });
+        container.appendChild(pill);
+      });
+    }
+
+    function getGradeNameById(id) {
+      const found = grades.find((g) => g.id === id);
+      return found ? found.name : 'Grade 1';
+    }
+
+    function renderLeaderboard() {
+      renderGradeFilterPills();
+
+      const filtered = selectedFilterGrade === 'ALL'
+        ? [...records]
+        : records.filter((r) => r.gradeId === selectedFilterGrade);
+
+      // Sort descending by longest breath time
+      filtered.sort((a, b) => b.ms - a.ms);
+
+      // Update Winner Banner
+      const subEl = document.getElementById('winner-card-subtitle');
+      const nameEl = document.getElementById('winner-card-name');
+      const timeEl = document.getElementById('winner-card-time');
+      const gradeEl = document.getElementById('winner-card-grade');
+
+      if (selectedFilterGrade === 'ALL') {
+        subEl.textContent = '👑 Overall School Leader';
+      } else {
+        subEl.textContent = `👑 ${getGradeNameById(selectedFilterGrade)} Winner`;
+      }
+
+      if (filtered.length > 0) {
+        const top = filtered[0];
+        nameEl.textContent = top.name;
+        timeEl.textContent = formatTimeMs(top.ms);
+        gradeEl.textContent = getGradeNameById(top.gradeId);
+      } else {
+        nameEl.textContent = 'No attempts yet!';
+        timeEl.textContent = '--:--.--';
+        gradeEl.textContent = selectedFilterGrade === 'ALL' ? '' : getGradeNameById(selectedFilterGrade);
+      }
+
+      document.getElementById('records-count').textContent = filtered.length;
+
+      const listEl = document.getElementById('records-list');
+      listEl.innerHTML = '';
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `
+          <div class="text-center py-8 px-4 bg-slate-50 rounded-2xl border-2 border-dashed border-slate-200">
+            <div class="text-4xl mb-2">🎅</div>
+            <p class="font-extrabold text-slate-600">No scores recorded here yet!</p>
+            <p class="text-xs font-bold text-slate-400 mt-1">Time a student on the stopwatch and tap SAVE.</p>
+          </div>
+        `;
+        return;
+      }
+
+      filtered.forEach((rec, idx) => {
+        const rankBadge = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `#${idx + 1}`;
+        const row = document.createElement('div');
+        row.className = `flex items-center justify-between gap-2 p-3 rounded-2xl border-2 ${
+          idx === 0 ? 'bg-amber-50/90 border-amber-300' : 'bg-white border-slate-200'
+        }`;
+
+        row.innerHTML = `
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="font-display font-bold text-lg sm:text-xl w-8 text-center shrink-0">${rankBadge}</span>
+            <div class="min-w-0">
+              <div class="font-extrabold text-slate-900 text-base truncate">${escapeHtml(rec.name)}</div>
+              <span class="inline-block text-xs font-extrabold px-2 py-0.5 rounded-lg bg-emerald-100 text-emerald-800">
+                ${escapeHtml(getGradeNameById(rec.gradeId))}
+              </span>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <span class="font-display font-bold text-lg sm:text-xl text-red-600 tabular-nums mr-1">
+              ${formatTimeMs(rec.ms)}
+            </span>
+            <button data-edit-id="${rec.id}" class="btn-edit-rec btn-tactile bg-sky-100 hover:bg-sky-200 text-sky-800 p-2 rounded-xl font-bold text-sm" title="Edit">
+              ✏️
+            </button>
+            <button data-del-id="${rec.id}" class="btn-del-rec btn-tactile bg-red-100 hover:bg-red-200 text-red-700 p-2 rounded-xl font-bold text-sm" title="Delete">
+              🗑️
+            </button>
+          </div>
+        `;
+
+        listEl.appendChild(row);
+      });
+
+      // Attach fast tap handlers to Edit & Delete buttons
+      listEl.querySelectorAll('.btn-edit-rec').forEach((btn) => {
+        onFastTap(btn, () => openEditRecordModal(btn.dataset.editId));
+      });
+      listEl.querySelectorAll('.btn-del-rec').forEach((btn) => {
+        onFastTap(btn, () => {
+          const id = btn.dataset.delId;
+          askConfirm('Delete Score?', 'Remove this student score from the leaderboard?', () => {
+            records = records.filter((r) => r.id !== id);
+            persistAll();
+            renderLeaderboard();
+            showToast('🗑️', 'Score removed');
+          });
+        });
+      });
+    }
+
+    // Save Score Handler
+    onFastTap(document.getElementById('btn-save-score'), () => {
+      if (isRunning) stopClock(true);
+
+      const rawName = document.getElementById('student-name-input').value.trim();
+      const studentName = rawName || `Santa Helper #${records.length + 1}`;
+      const gradeId = document.getElementById('grade-select').value || grades[0].id;
+      const recordedMs = clockMode === 'stopwatch' ? elapsedMs : (timerDurationMs - timerRemainingMs);
+
+      if (recordedMs <= 0) {
+        SoundFX.wrong();
+        showToast('⏱️', 'Run the stopwatch first before saving!');
+        return;
+      }
+
+      const newRecord = {
+        id: 'rec_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        name: studentName,
+        gradeId,
+        ms: recordedMs,
+        createdAt: Date.now()
+      };
+
+      records.push(newRecord);
+
+      // If timing a Final Round player, also update their Finalist slot!
+      if (activeFinalistIndex !== null && finalists[activeFinalistIndex]) {
+        finalists[activeFinalistIndex].name = studentName;
+        finalists[activeFinalistIndex].ms = recordedMs;
+        renderFinalists();
+      }
+
+      persistAll();
+      SoundFX.save();
+      renderLeaderboard();
+
+      // Clear input for next student
+      document.getElementById('student-name-input').value = '';
+      showToast('🎉', `Saved ${studentName}: ${formatTimeMs(recordedMs)}!`);
+    });
+
+    // Clear All Records
+    onFastTap(document.getElementById('btn-clear-all-records'), () => {
+      if (records.length === 0) return;
+      askConfirm('Clear All Saved Scores?', 'This will erase all saved student times across all grades.', () => {
+        records = [];
+        persistAll();
+        renderLeaderboard();
+        showToast('🧹', 'All scores cleared');
+      });
+    });
+
+    // Edit Grade Names Modal Logic
+    onFastTap(document.getElementById('btn-edit-grades-modal'), () => {
+      SoundFX.tap();
+      const container = document.getElementById('grade-inputs-container');
+      container.innerHTML = '';
+      grades.forEach((g, idx) => {
+        const div = document.createElement('div');
+        div.className = 'flex items-center gap-2';
+        div.innerHTML = `
+          <span class="font-extrabold text-amber-800 w-8">#${idx + 1}</span>
+          <input type="text" data-grade-idx="${idx}" value="${escapeHtml(g.name)}"
+            class="grade-name-edit-input flex-1 px-3.5 py-2 rounded-xl border-2 border-amber-300 font-extrabold text-base" />
+        `;
+        container.appendChild(div);
+      });
+      const modal = document.getElementById('modal-edit-grades');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    });
+
+    onFastTap(document.getElementById('btn-close-edit-grades'), () => {
+      SoundFX.tap();
+      document.getElementById('modal-edit-grades').classList.add('hidden');
+      document.getElementById('modal-edit-grades').classList.remove('flex');
+    });
+
+    onFastTap(document.getElementById('btn-reset-default-grades'), () => {
+      SoundFX.tap();
+      grades = structuredClone(DEFAULT_GRADES);
+      persistAll();
+      renderGradeDropdowns();
+      renderLeaderboard();
+      document.getElementById('modal-edit-grades').classList.add('hidden');
+      document.getElementById('modal-edit-grades').classList.remove('flex');
+      showToast('🔄', 'Grade names reset to Grade 1–6');
+    });
+
+    onFastTap(document.getElementById('btn-save-grades'), () => {
+      document.querySelectorAll('.grade-name-edit-input').forEach((inp) => {
+        const idx = parseInt(inp.dataset.gradeIdx, 10);
+        const val = inp.value.trim();
+        if (val) grades[idx].name = val;
+      });
+      persistAll();
+      renderGradeDropdowns();
+      renderLeaderboard();
+      SoundFX.correct();
+      document.getElementById('modal-edit-grades').classList.add('hidden');
+      document.getElementById('modal-edit-grades').classList.remove('flex');
+      showToast('✅', 'Grade names updated!');
+    });
+
+    // Edit Individual Record Modal Logic
+    function openEditRecordModal(id) {
+      const rec = records.find((r) => r.id === id);
+      if (!rec) return;
+      SoundFX.tap();
+      document.getElementById('edit-record-id').value = rec.id;
+      document.getElementById('edit-record-name').value = rec.name;
+      document.getElementById('edit-record-grade').value = rec.gradeId;
+      document.getElementById('edit-record-seconds').value = (rec.ms / 1000).toFixed(2);
+
+      const modal = document.getElementById('modal-edit-record');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeEditRecordModal() {
+      const modal = document.getElementById('modal-edit-record');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    onFastTap(document.getElementById('btn-close-edit-record'), closeEditRecordModal);
+    onFastTap(document.getElementById('btn-cancel-edit-record'), closeEditRecordModal);
+
+    onFastTap(document.getElementById('btn-confirm-edit-record'), () => {
+      const id = document.getElementById('edit-record-id').value;
+      const rec = records.find((r) => r.id === id);
+      if (!rec) return;
+
+      const newName = document.getElementById('edit-record-name').value.trim();
+      const newGrade = document.getElementById('edit-record-grade').value;
+      const newSec = parseFloat(document.getElementById('edit-record-seconds').value);
+
+      if (newName) rec.name = newName;
+      if (newGrade) rec.gradeId = newGrade;
+      if (!isNaN(newSec) && newSec >= 0) rec.ms = Math.round(newSec * 1000);
+
+      persistAll();
+      renderLeaderboard();
+      SoundFX.correct();
+      closeEditRecordModal();
+      showToast('✅', 'Record updated!');
+    });
+
+    // -------------------------------------------------------------------------
+    // 7. RIGHT PANEL TABS & FINAL ROUNDS (1-6 PLAYERS EDITABLE)
+    // -------------------------------------------------------------------------
+    function switchRightTab(tab) {
+      SoundFX.tap();
+      const btnLb = document.getElementById('right-tab-leaderboard');
+      const btnFn = document.getElementById('right-tab-finals');
+      const panelLb = document.getElementById('panel-leaderboard');
+      const panelFn = document.getElementById('panel-finals');
+
+      if (tab === 'leaderboard') {
+        btnLb.className = 'btn-tactile py-2.5 px-3 rounded-xl font-display font-bold text-base sm:text-lg bg-emerald-600 text-white shadow';
+        btnFn.className = 'btn-tactile py-2.5 px-3 rounded-xl font-display font-bold text-base sm:text-lg text-emerald-800 hover:bg-emerald-100';
+        panelLb.classList.remove('hidden');
+        panelFn.classList.add('hidden');
+        renderLeaderboard();
+      } else {
+        btnFn.className = 'btn-tactile py-2.5 px-3 rounded-xl font-display font-bold text-base sm:text-lg bg-purple-600 text-white shadow';
+        btnLb.className = 'btn-tactile py-2.5 px-3 rounded-xl font-display font-bold text-base sm:text-lg text-emerald-800 hover:bg-emerald-100';
+        panelFn.classList.remove('hidden');
+        panelLb.classList.add('hidden');
+        renderFinalists();
+      }
+    }
+
+    onFastTap(document.getElementById('right-tab-leaderboard'), () => switchRightTab('leaderboard'));
+    onFastTap(document.getElementById('right-tab-finals'), () => switchRightTab('finals'));
+
+    const finalistsCountSelect = document.getElementById('finalists-count-select');
+    finalistsCountSelect.value = String(finalistsCount);
+    finalistsCountSelect.addEventListener('change', (e) => {
+      SoundFX.tap();
+      finalistsCount = parseInt(e.target.value, 10);
+      persistAll();
+      renderFinalists();
+    });
+
+    // Auto-import top winner from each of Grades 1 to 6
+    onFastTap(document.getElementById('btn-auto-import-winners'), () => {
+      SoundFX.start();
+      grades.forEach((g, idx) => {
+        const gradeRecs = records.filter((r) => r.gradeId === g.id).sort((a, b) => b.ms - a.ms);
+        if (gradeRecs.length > 0) {
+          finalists[idx].name = gradeRecs[0].name;
+          finalists[idx].label = g.name;
+          finalists[idx].ms = 0; // Fresh final round start!
+        } else {
+          finalists[idx].label = g.name;
+        }
+      });
+      persistAll();
+      renderFinalists();
+      showToast('✨', 'Imported Grade 1–6 Winners for Final Round!');
+    });
+
+    function setActiveFinalistTarget(idx) {
+      activeFinalistIndex = idx;
+      const f = finalists[idx];
+      document.getElementById('student-name-input').value = f.name;
+      // Match grade if possible
+      const matchedGrade = grades.find((g) => g.name.toLowerCase() === f.label.toLowerCase());
+      if (matchedGrade) {
+        document.getElementById('grade-select').value = matchedGrade.id;
+      }
+      const badge = document.getElementById('active-finalist-badge');
+      document.getElementById('active-finalist-name').textContent = `${f.name} (${f.label})`;
+      badge.classList.remove('hidden');
+      badge.classList.add('inline-flex');
+      resetClock();
+      showToast('🎯', `Ready to time Finalist: ${f.name}!`);
+    }
+
+    onFastTap(document.getElementById('btn-clear-finalist-target'), () => {
+      SoundFX.tap();
+      activeFinalistIndex = null;
+      const badge = document.getElementById('active-finalist-badge');
+      badge.classList.add('hidden');
+      badge.classList.remove('inline-flex');
+    });
+
+    function renderFinalists() {
+      const container = document.getElementById('finalists-container');
+      container.innerHTML = '';
+
+      const activeSlice = finalists.slice(0, finalistsCount);
+
+      // Find Grand Champion among active finalists with ms > 0
+      const scored = [...activeSlice].filter((f) => f.ms > 0).sort((a, b) => b.ms - a.ms);
+      const champBanner = document.getElementById('grand-champion-banner');
+      if (scored.length > 0) {
+        champBanner.classList.remove('hidden');
+        document.getElementById('grand-champ-name').textContent = `${scored[0].name} (${scored[0].label})`;
+        document.getElementById('grand-champ-time').textContent = formatTimeMs(scored[0].ms);
+      } else {
+        champBanner.classList.add('hidden');
+      }
+
+      activeSlice.forEach((f, idx) => {
+        const isLeader = scored.length > 0 && scored[0].slot === f.slot && f.ms > 0;
+        const card = document.createElement('div');
+        card.className = `p-3 rounded-2xl border-2 transition-all ${
+          isLeader
+            ? 'bg-amber-50 border-amber-400 shadow-md'
+            : activeFinalistIndex === idx
+            ? 'bg-purple-50 border-purple-500'
+            : 'bg-white border-slate-200'
+        }`;
+
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <div class="flex items-center gap-2 flex-1 min-w-0">
+              <span class="w-7 h-7 rounded-full bg-purple-600 text-white font-display font-bold text-sm flex items-center justify-center shrink-0">
+                ${isLeader ? '👑' : idx + 1}
+              </span>
+              <input type="text" data-f-idx="${idx}" data-field="name" value="${escapeHtml(f.name)}"
+                aria-label="Finalist ${idx + 1} Name"
+                class="finalist-edit-input font-extrabold text-slate-900 text-base bg-slate-100 focus:bg-white border border-slate-300 focus:border-purple-500 rounded-lg px-2.5 py-1 w-full" />
+            </div>
+            <button data-time-idx="${idx}"
+              class="btn-time-finalist btn-tactile btn-blue px-3 py-1.5 rounded-xl font-extrabold text-xs sm:text-sm shrink-0">
+              ⏱️ Time
+            </button>
+          </div>
+          <div class="flex items-center justify-between gap-2 pl-9">
+            <input type="text" data-f-idx="${idx}" data-field="label" value="${escapeHtml(f.label)}"
+              aria-label="Finalist ${idx + 1} Grade or Team"
+              class="finalist-edit-input text-xs font-extrabold text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-lg px-2 py-1 w-28" />
+            <div class="flex items-center gap-1.5">
+              <span class="text-xs font-bold text-slate-400">Sec:</span>
+              <input type="number" step="0.01" min="0" data-f-idx="${idx}" data-field="ms" value="${(f.ms / 1000).toFixed(2)}"
+                aria-label="Finalist ${idx + 1} Seconds"
+                class="finalist-edit-input font-display font-bold text-base text-red-600 text-right bg-red-50 border border-red-200 rounded-lg px-2 py-1 w-24 tabular-nums" />
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      // Bind inline edits
+      container.querySelectorAll('.finalist-edit-input').forEach((inp) => {
+        inp.addEventListener('change', (e) => {
+          const idx = parseInt(e.target.dataset.fIdx, 10);
+          const field = e.target.dataset.field;
+          if (field === 'ms') {
+            const val = parseFloat(e.target.value);
+            finalists[idx].ms = !isNaN(val) && val >= 0 ? Math.round(val * 1000) : 0;
+          } else {
+            finalists[idx][field] = e.target.value.trim() || `Player ${idx + 1}`;
+          }
+          persistAll();
+          renderFinalists();
+        });
+      });
+
+      // Bind "Time" quick button
+      container.querySelectorAll('.btn-time-finalist').forEach((btn) => {
+        onFastTap(btn, () => {
+          const idx = parseInt(btn.dataset.timeIdx, 10);
+          setActiveFinalistTarget(idx);
+          renderFinalists();
+        });
+      });
+    }
+
+    // -------------------------------------------------------------------------
+    // 8. YOUTUBE CHRISTMAS SONG MODAL (https://www.youtube.com/watch?v=4YBGRGBj7_w)
+    // -------------------------------------------------------------------------
+    const YOUTUBE_EMBED_URL = 'https://www.youtube.com/embed/4YBGRGBj7_w?autoplay=1&rel=0';
+
+    onFastTap(document.getElementById('btn-open-song'), () => {
+      SoundFX.tap();
+      const modal = document.getElementById('modal-song');
+      document.getElementById('youtube-iframe').src = YOUTUBE_EMBED_URL;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    });
+
+    onFastTap(document.getElementById('btn-close-song'), () => {
+      SoundFX.tap();
+      const modal = document.getElementById('modal-song');
+      document.getElementById('youtube-iframe').src = ''; // Stop video playback
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    });
+
+    // -------------------------------------------------------------------------
+    // 9. INTERACTIVE "GUESS THE NEXT WORD!" WITH AUTO-PAUSING JINGLE BELLS SONG
+    // -------------------------------------------------------------------------
+    // Note frequencies (Hz) for authentic Jingle Bells melody (Key of C Major)
+    const NOTES = {
+      G4: 392.00,
+      A4: 440.00,
+      B4: 493.88,
+      C5: 523.25,
+      D5: 587.33,
+      E5: 659.25,
+      F5: 698.46,
+      G5: 783.99,
+      A5: 880.00
+    };
+
+    const LYRIC_QUESTIONS = [
+      {
+        emoji: '❄️',
+        before: 'Dashing through the',
+        answer: 'snow',
+        after: '',
+        melodyBefore: [NOTES.G4, NOTES.E5, NOTES.D5, NOTES.C5],
+        melodyBlank: NOTES.G4,
+        melodyAfter: [],
+        hint: 'White winter flakes falling from the sky!',
+        choices: ['snow', 'rain', 'sand', 'clouds']
+      },
+      {
+        emoji: '🐴',
+        before: 'In a one-horse open',
+        answer: 'sleigh',
+        after: '',
+        melodyBefore: [NOTES.G4, NOTES.G4, NOTES.G4, NOTES.E5, NOTES.D5, NOTES.C5],
+        melodyBlank: NOTES.A4,
+        melodyAfter: [],
+        hint: 'Santa rides in one of these on snowy runners!',
+        choices: ['train', 'sleigh', 'truck', 'boat']
+      },
+      {
+        emoji: '🌾',
+        before: "O'er the",
+        answer: 'fields',
+        after: 'we go',
+        melodyBefore: [NOTES.A4, NOTES.A4],
+        melodyBlank: NOTES.F5,
+        melodyAfter: [NOTES.E5, NOTES.D5],
+        hint: 'Big open grassy or snowy lands!',
+        choices: ['oceans', 'deserts', 'fields', 'roofs']
+      },
+      {
+        emoji: '😄',
+        before: '',
+        answer: 'Laughing',
+        after: 'all the way!',
+        melodyBefore: [],
+        melodyBlank: NOTES.G5,
+        melodyAfter: [NOTES.A5, NOTES.G5, NOTES.F5, NOTES.D5, NOTES.E5],
+        hint: 'Ha-ha-ha! Having a super fun time!',
+        choices: ['Crying', 'Sleeping', 'Laughing', 'Whispering']
+      },
+      {
+        emoji: '🔔',
+        before: 'Bells on bobtails',
+        answer: 'ring',
+        after: '',
+        melodyBefore: [NOTES.G4, NOTES.E5, NOTES.D5, NOTES.C5],
+        melodyBlank: NOTES.G4,
+        melodyAfter: [],
+        hint: 'Ding-a-ling-a-ling!',
+        choices: ['sing', 'ring', 'swing', 'bring']
+      },
+      {
+        emoji: '✨',
+        before: 'Making spirits',
+        answer: 'bright',
+        after: '',
+        melodyBefore: [NOTES.G4, NOTES.E5, NOTES.D5, NOTES.C5],
+        melodyBlank: NOTES.A4,
+        melodyAfter: [],
+        hint: 'Happy, shiny, and full of cheer!',
+        choices: ['dark', 'cold', 'bright', 'sleepy']
+      },
+      {
+        emoji: '🎤',
+        before: 'What fun it is to ride and',
+        answer: 'sing',
+        after: '',
+        melodyBefore: [NOTES.A4, NOTES.A4, NOTES.F5, NOTES.E5, NOTES.D5, NOTES.G5, NOTES.G5],
+        melodyBlank: NOTES.G5,
+        melodyAfter: [],
+        hint: 'Using your musical voice!',
+        choices: ['dance', 'sing', 'jump', 'nap']
+      },
+      {
+        emoji: '🌙',
+        before: 'A sleighing song',
+        answer: 'tonight!',
+        after: '',
+        melodyBefore: [NOTES.A5, NOTES.G5, NOTES.F5, NOTES.D5],
+        melodyBlank: NOTES.C5,
+        melodyAfter: [],
+        hint: 'This evening after the sun goes down!',
+        choices: ['yesterday', 'tonight!', 'morning', 'summer']
+      },
+      {
+        emoji: '🔔',
+        before: 'Oh! Jingle',
+        answer: 'bells,',
+        after: 'jingle bells!',
+        melodyBefore: [NOTES.G4, NOTES.E5, NOTES.E5],
+        melodyBlank: NOTES.E5,
+        melodyAfter: [NOTES.E5, NOTES.E5, NOTES.E5],
+        hint: 'Shiny gold instruments that jingle!',
+        choices: ['drums,', 'horns,', 'bells,', 'stars,']
+      },
+      {
+        emoji: '🛣️',
+        before: 'Jingle all the',
+        answer: 'way!',
+        after: '',
+        melodyBefore: [NOTES.E5, NOTES.G5, NOTES.C5, NOTES.D5],
+        melodyBlank: NOTES.E5,
+        melodyAfter: [],
+        hint: 'From start to finish!',
+        choices: ['day!', 'way!', 'night!', 'year!']
+      },
+      {
+        emoji: '🎉',
+        before: 'Oh what',
+        answer: 'fun',
+        after: 'it is to ride',
+        melodyBefore: [NOTES.F5, NOTES.F5],
+        melodyBlank: NOTES.F5,
+        melodyAfter: [NOTES.F5, NOTES.F5, NOTES.E5, NOTES.E5],
+        hint: 'Playful joy and excitement!',
+        choices: ['work', 'fun', 'cold', 'fast']
+      },
+      {
+        emoji: '🐎',
+        before: 'In a one-horse',
+        answer: 'open',
+        after: 'sleigh!',
+        melodyBefore: [NOTES.E5, NOTES.E5, NOTES.E5, NOTES.D5, NOTES.D5],
+        melodyBlank: NOTES.E5,
+        melodyAfter: [NOTES.D5, NOTES.G5],
+        hint: 'Not closed — you can feel the winter breeze!',
+        choices: ['closed', 'heavy', 'open', 'tiny']
+      }
+    ];
+
+    let currentLyricIdx = 0;
+    let lyricRevealed = false;
+    let showChoicesMode = true;
+    let songPlaybackTimers = [];
+    let songState = 'idle'; // 'playing_to_blank' | 'paused_at_blank' | 'finishing_line' | 'completed' | 'stopped'
+    let activeWordIndex = -1;
+
+    function clearSongPlayback() {
+      songPlaybackTimers.forEach((t) => clearTimeout(t));
+      songPlaybackTimers = [];
+    }
+
+    function updateSongStatusBanner() {
+      const iconEl = document.getElementById('song-status-icon');
+      const textEl = document.getElementById('song-status-text');
+      const stageCard = document.getElementById('lyric-stage-card');
+
+      if (songState === 'playing_to_blank') {
+        iconEl.textContent = '🎵';
+        textEl.textContent = 'Playing Jingle Bells... Sing along!';
+        textEl.className = 'font-extrabold text-sm sm:text-base text-purple-900';
+        stageCard.className = 'bg-gradient-to-b from-sky-50 via-white to-purple-50 border-4 border-purple-300 rounded-3xl p-5 sm:p-7 shadow-inner transition-all';
+      } else if (songState === 'paused_at_blank') {
+        iconEl.textContent = '⏸️';
+        textEl.textContent = '🛑 MUSIC PAUSED AT THE BLANK! Kids, shout the next word!';
+        textEl.className = 'font-extrabold text-sm sm:text-base text-red-600 animate-pulse';
+        stageCard.className = 'bg-gradient-to-b from-amber-50 via-white to-red-50 border-4 border-red-400 rounded-3xl p-5 sm:p-7 shadow-lg transition-all';
+      } else if (songState === 'finishing_line') {
+        iconEl.textContent = '🎶';
+        textEl.textContent = '🎉 Yay! Finishing the song phrase...';
+        textEl.className = 'font-extrabold text-sm sm:text-base text-emerald-700';
+        stageCard.className = 'bg-gradient-to-b from-emerald-50 via-white to-teal-50 border-4 border-emerald-400 rounded-3xl p-5 sm:p-7 shadow-inner transition-all';
+      } else if (songState === 'completed') {
+        iconEl.textContent = '🌟';
+        textEl.textContent = 'Line complete! Tap "Next Lyric" to keep singing!';
+        textEl.className = 'font-extrabold text-sm sm:text-base text-emerald-800';
+        stageCard.className = 'bg-gradient-to-b from-emerald-50 via-white to-purple-50 border-4 border-emerald-400 rounded-3xl p-5 sm:p-7 shadow-inner transition-all';
+      } else {
+        iconEl.textContent = '🔇';
+        textEl.textContent = 'Song paused. Tap "Replay Up to Blank" to hear it again!';
+        textEl.className = 'font-extrabold text-sm sm:text-base text-slate-600';
+      }
+    }
+
+    function buildLyricTokens(q) {
+      const beforeWords = q.before.trim() ? q.before.trim().split(/\s+/) : [];
+      const afterWords = q.after.trim() ? q.after.trim().split(/\s+/) : [];
+      const tokens = [];
+
+      beforeWords.forEach((w, i) => {
+        tokens.push({
+          text: w,
+          type: 'before',
+          note: (q.melodyBefore && q.melodyBefore[i]) || NOTES.E5
+        });
+      });
+
+      tokens.push({
+        text: q.answer,
+        type: 'blank',
+        note: q.melodyBlank || NOTES.G5
+      });
+
+      afterWords.forEach((w, i) => {
+        tokens.push({
+          text: w,
+          type: 'after',
+          note: (q.melodyAfter && q.melodyAfter[i]) || NOTES.D5
+        });
+      });
+
+      return tokens;
+    }
+
+    function renderLyricTokensOnly() {
+      const q = LYRIC_QUESTIONS[currentLyricIdx];
+      const tokens = buildLyricTokens(q);
+      const container = document.getElementById('lyric-karaoke-words');
+      container.innerHTML = '';
+
+      tokens.forEach((tok, idx) => {
+        const span = document.createElement('span');
+
+        if (tok.type === 'blank') {
+          if (lyricRevealed) {
+            span.className = `font-display font-bold text-2xl sm:text-4xl px-4 py-1.5 rounded-2xl bg-emerald-500 text-white shadow-md transition-transform ${
+              activeWordIndex === idx ? 'scale-110 ring-4 ring-amber-300' : ''
+            }`;
+            span.textContent = tok.text;
+          } else {
+            const isPausedHere = songState === 'paused_at_blank';
+            span.className = `font-display font-bold text-2xl sm:text-4xl px-5 py-1.5 rounded-2xl border-4 border-dashed transition-all ${
+              isPausedHere
+                ? 'bg-amber-200 border-red-500 text-red-700 scale-110 shadow-lg animate-bounce'
+                : 'bg-purple-100 border-purple-400 text-purple-600'
+            }`;
+            span.textContent = isPausedHere ? '❓ _____ ❓' : '_____';
+          }
+        } else {
+          const isCurrent = activeWordIndex === idx;
+          const isAlreadySung = activeWordIndex > idx || lyricRevealed;
+          span.className = `font-display font-bold text-2xl sm:text-4xl px-3 py-1 rounded-2xl transition-all duration-150 ${
+            isCurrent
+              ? 'bg-amber-400 text-slate-950 scale-110 shadow-md -translate-y-1'
+              : isAlreadySung
+              ? 'text-purple-800'
+              : 'text-slate-400'
+          }`;
+          span.textContent = tok.text;
+        }
+
+        container.appendChild(span);
+      });
+    }
+
+    // Plays the Jingle Bells melody word-by-word and AUTOMATICALLY STOPS at the blank!
+    function playSongUpToBlank() {
+      clearSongPlayback();
+      const q = LYRIC_QUESTIONS[currentLyricIdx];
+      const tokens = buildLyricTokens(q);
+      const blankIdx = tokens.findIndex((t) => t.type === 'blank');
+
+      songState = 'playing_to_blank';
+      activeWordIndex = -1;
+      updateSongStatusBanner();
+      renderLyricTokensOnly();
+
+      const stepMs = 460; // Kid-friendly sing-along tempo
+
+      for (let i = 0; i < blankIdx; i++) {
+        const timer = setTimeout(() => {
+          activeWordIndex = i;
+          SoundFX.songNote(tokens[i].note, 0.42, false);
+          renderLyricTokensOnly();
+        }, i * stepMs + 120);
+        songPlaybackTimers.push(timer);
+      }
+
+      // Right when it reaches the blank word: STOP/PAUSE the song!
+      const pauseTimer = setTimeout(() => {
+        activeWordIndex = blankIdx;
+        songState = 'paused_at_blank';
+        SoundFX.songNote(0, 0.2, true); // Playful mystery pause chime
+        updateSongStatusBanner();
+        renderLyricTokensOnly();
+      }, blankIdx * stepMs + 160);
+      songPlaybackTimers.push(pauseTimer);
+    }
+
+    // Reveals the answer and resumes playing the blank note + rest of the lyric line!
+    function revealAndFinishSongLine() {
+      clearSongPlayback();
+      lyricRevealed = true;
+      const q = LYRIC_QUESTIONS[currentLyricIdx];
+      const tokens = buildLyricTokens(q);
+      const blankIdx = tokens.findIndex((t) => t.type === 'blank');
+
+      songState = 'finishing_line';
+      updateSongStatusBanner();
+      renderLyricQuestion();
+
+      const stepMs = 430;
+      for (let i = blankIdx; i < tokens.length; i++) {
+        const offset = (i - blankIdx) * stepMs;
+        const timer = setTimeout(() => {
+          activeWordIndex = i;
+          SoundFX.songNote(tokens[i].note, 0.44, false);
+          renderLyricTokensOnly();
+        }, offset);
+        songPlaybackTimers.push(timer);
+      }
+
+      const endTimer = setTimeout(() => {
+        activeWordIndex = -1;
+        songState = 'completed';
+        SoundFX.correct();
+        updateSongStatusBanner();
+        renderLyricTokensOnly();
+      }, (tokens.length - blankIdx) * stepMs + 120);
+      songPlaybackTimers.push(endTimer);
+    }
+
+    function renderLyricQuestion() {
+      const q = LYRIC_QUESTIONS[currentLyricIdx];
+      document.getElementById('lyric-progress-badge').textContent = `${currentLyricIdx + 1} / ${LYRIC_QUESTIONS.length}`;
+      document.getElementById('lyric-emoji').textContent = q.emoji;
+      document.getElementById('lyric-hint').textContent = `💡 Hint: ${q.hint}`;
+
+      renderLyricTokensOnly();
+      updateSongStatusBanner();
+
+      const choicesWrapper = document.getElementById('lyric-choices-wrapper');
+      const grid = document.getElementById('lyric-choices-grid');
+      grid.innerHTML = '';
+
+      if (!showChoicesMode) {
+        choicesWrapper.classList.add('hidden');
+        return;
+      }
+      choicesWrapper.classList.remove('hidden');
+
+      q.choices.forEach((word) => {
+        const btn = document.createElement('button');
+        const cleanWord = word.replace(/[!,?.]/g, '').toLowerCase();
+        const cleanAns = q.answer.replace(/[!,?.]/g, '').toLowerCase();
+        const isCorrect = cleanWord === cleanAns;
+
+        let styleClass = 'btn-tactile py-3.5 sm:py-4 px-3 rounded-2xl font-display font-bold text-lg sm:text-2xl border-3 transition-all ';
+        if (lyricRevealed && isCorrect) {
+          styleClass += 'bg-emerald-500 text-white border-emerald-700 shadow-lg scale-[1.03]';
+        } else if (lyricRevealed && !isCorrect) {
+          styleClass += 'bg-slate-100 text-slate-400 border-slate-200 opacity-60';
+        } else {
+          styleClass += 'bg-white hover:bg-purple-50 text-purple-900 border-purple-300 shadow-md';
+        }
+
+        btn.className = styleClass;
+        btn.textContent = word;
+
+        onFastTap(btn, () => {
+          if (lyricRevealed) return;
+          if (isCorrect) {
+            revealAndFinishSongLine();
+            showToast('🌟', `Awesome! "${q.answer}" is right!`);
+          } else {
+            SoundFX.wrong();
+            btn.classList.add('bg-red-100', 'border-red-400', 'text-red-700');
+            showToast('🤔', `Not "${word}" — let another classmate try!`);
+          }
+        });
+
+        grid.appendChild(btn);
+      });
+    }
+
+    function loadLyricSlide(index, autoPlaySong = true) {
+      clearSongPlayback();
+      currentLyricIdx = (index + LYRIC_QUESTIONS.length) % LYRIC_QUESTIONS.length;
+      lyricRevealed = false;
+      activeWordIndex = -1;
+      songState = 'idle';
+      document.getElementById('lyric-custom-editor').classList.add('hidden');
+      renderLyricQuestion();
+      if (autoPlaySong) {
+        playSongUpToBlank();
+      }
+    }
+
+    onFastTap(document.getElementById('btn-open-lyrics'), () => {
+      const modal = document.getElementById('modal-lyrics');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      loadLyricSlide(0, true);
+    });
+
+    onFastTap(document.getElementById('btn-close-lyrics'), () => {
+      clearSongPlayback();
+      SoundFX.tap();
+      const modal = document.getElementById('modal-lyrics');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    });
+
+    onFastTap(document.getElementById('btn-replay-to-blank'), () => {
+      lyricRevealed = false;
+      renderLyricQuestion();
+      playSongUpToBlank();
+    });
+
+    onFastTap(document.getElementById('btn-stop-song-now'), () => {
+      clearSongPlayback();
+      songState = 'stopped';
+      SoundFX.tap();
+      updateSongStatusBanner();
+    });
+
+    onFastTap(document.getElementById('btn-reveal-lyric'), () => {
+      revealAndFinishSongLine();
+    });
+
+    onFastTap(document.getElementById('btn-next-lyric'), () => {
+      loadLyricSlide(currentLyricIdx + 1, true);
+    });
+
+    onFastTap(document.getElementById('btn-prev-lyric'), () => {
+      loadLyricSlide(currentLyricIdx - 1, true);
+    });
+
+    // Toggle Multiple Choice buttons ON/OFF (for Grade 1-2 hints vs older students)
+    onFastTap(document.getElementById('btn-toggle-choices'), () => {
+      SoundFX.tap();
+      showChoicesMode = !showChoicesMode;
+      const btn = document.getElementById('btn-toggle-choices');
+      if (showChoicesMode) {
+        btn.textContent = '🎯 Choices: ON';
+        btn.className = 'btn-tactile bg-amber-400 text-amber-950 font-extrabold px-3 py-1.5 rounded-xl text-xs sm:text-sm shadow';
+      } else {
+        btn.textContent = '🎯 Choices: OFF';
+        btn.className = 'btn-tactile bg-white/20 text-white font-extrabold px-3 py-1.5 rounded-xl text-xs sm:text-sm';
+      }
+      renderLyricQuestion();
+    });
+
+    // Editable Custom Lyric Line Controls
+    onFastTap(document.getElementById('btn-edit-lyric-line'), () => {
+      SoundFX.tap();
+      const q = LYRIC_QUESTIONS[currentLyricIdx];
+      document.getElementById('custom-lyric-before').value = q.before;
+      document.getElementById('custom-lyric-answer').value = q.answer;
+      document.getElementById('custom-lyric-after').value = q.after;
+      document.getElementById('lyric-custom-editor').classList.toggle('hidden');
+    });
+
+    onFastTap(document.getElementById('btn-close-custom-editor'), () => {
+      SoundFX.tap();
+      document.getElementById('lyric-custom-editor').classList.add('hidden');
+    });
+
+    onFastTap(document.getElementById('btn-apply-custom-lyric'), () => {
+      const q = LYRIC_QUESTIONS[currentLyricIdx];
+      const newBefore = document.getElementById('custom-lyric-before').value.trim();
+      const newAnswer = document.getElementById('custom-lyric-answer').value.trim() || q.answer;
+      const newAfter = document.getElementById('custom-lyric-after').value.trim();
+
+      q.before = newBefore;
+      q.answer = newAnswer;
+      q.after = newAfter;
+      if (!q.choices.some((c) => c.toLowerCase() === newAnswer.toLowerCase())) {
+        q.choices[0] = newAnswer;
+      }
+      document.getElementById('lyric-custom-editor').classList.add('hidden');
+      loadLyricSlide(currentLyricIdx, true);
+      showToast('✅', 'Custom lyric updated & playing!');
+    });
+
+    // -------------------------------------------------------------------------
+    // 10. DECORATIVE SNOWFALL & UTILITY
+    // -------------------------------------------------------------------------
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function spawnSnowflakes() {
+      const container = document.getElementById('snow-container');
+      const glyphs = ['❄️', '❅', '❆', '✨'];
+      for (let i = 0; i < 18; i++) {
+        const flake = document.createElement('div');
+        flake.className = 'snowflake';
+        flake.textContent = glyphs[i % glyphs.length];
+        flake.style.left = `${Math.random() * 100}vw`;
+        flake.style.fontSize = `${12 + Math.random() * 14}px`;
+        flake.style.animationDuration = `${7 + Math.random() * 9}s`;
+        flake.style.animationDelay = `${-Math.random() * 10}s`;
+        container.appendChild(flake);
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // 11. INITIALIZATION ON WINDOW LOAD
+    // -------------------------------------------------------------------------
+    window.addEventListener('load', () => {
+      spawnSnowflakes();
+      refreshSoundToggleUI();
+      renderGradeDropdowns();
+      renderLeaderboard();
+      renderFinalists();
+      updateClockUI();
+    });
+  </script>
+</body>
+</html>
